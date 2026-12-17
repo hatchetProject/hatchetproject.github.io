@@ -12,166 +12,391 @@
   <meta property="og:image" content="https://hatchetproject.github.io/tttrm/static/images/pipeline.png">
   <link rel="canonical" href="https://hatchetproject.github.io/tttrm/">
   <title>TTT-RM: Test-Time Training as Residual Memory for Robot Policies</title>
+
+  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+
+  <!-- Styles -->
   <link rel="stylesheet" href="./static/css/bulma.min.css">
-  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css?v=5">
   <link rel="icon" type="image/png" href="./static/images/favicon.png">
-  <script defer src="./static/js/index.js"></script>
 </head>
 <body>
-<main>
-  <section class="hero-section">
-    <div class="hero-bg"></div>
-    <div class="hero-content">
-      <p class="project-name reveal">TTT-RM</p>
-      <h1 class="hero-title reveal">Test-Time Training as Residual Memory for Robot Policies</h1>
-      <p class="hero-tagline reveal"><em>Remembering task-relevant history beyond the current observation and explicit memory.</em></p>
-      <div class="hero-authors reveal">
-        <a href="https://hatchetproject.github.io/">Haoxuan Wang<sup>1</sup></a>,
-        <a href="https://github.com/GabrielZH">Gengyu Zhang<sup>1</sup></a>,
-        <a href="https://scholar.google.com/citations?user=uf9RZboAAAAJ&amp;hl=en">Ramana Rao Kompella<sup>2</sup></a>,
-        <a href="https://scholar.google.com/citations?user=NIv_aeQAAAAJ&amp;hl=en">Gaowen Liu<sup>2</sup></a>,
-        <a href="https://tomyan555.github.io/">Yan Yan<sup>1</sup></a>
-      </div>
-      <div class="hero-affiliations reveal">
-        <span><sup>1</sup>University of Illinois Chicago</span>
-        <span><sup>2</sup>Cisco Research</span>
-      </div>
-      <div class="hero-links reveal">
-        <a class="link-btn" href="https://arxiv.org/abs/2610.04701">Paper (arXiv)</a>
-        <a class="link-btn" href="#demonstrations">Video</a>
+
+<!-- ============ Sticky top bar ============ -->
+<nav class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="topbar-brand" href="#top">TTT-RM</a>
+    <div class="topbar-links" id="topbar-links">
+      <a href="#demos">Demos</a>
+      <a href="#method">Method</a>
+      <a href="#results">Results</a>
+      <a href="#video">Video</a>
+      <a href="#bibtex">BibTeX</a>
+    </div>
+    <a class="topbar-cta" href="https://arxiv.org/abs/2610.04701"><i class="ai ai-arxiv"></i> Paper</a>
+  </div>
+</nav>
+
+<!-- ============ Hero ============ -->
+<header class="hero-section" id="top">
+  <div class="hero-bg">
+    <video class="hero-bgvideo" autoplay muted loop playsinline preload="auto"
+           poster="./static/images/posters/hero_bg.jpg" aria-hidden="true">
+      <source src="./static/videos/hero_bg.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="hero-content">
+    <p class="hero-venue reveal">ICLR 2027</p>
+    <h1 class="hero-title reveal">Test-Time Training as <span class="hero-title-accent inline">Residual Memory</span>
+      for Robot Policies</h1>
+    <div class="hero-authors reveal">
+      <a href="https://hatchetproject.github.io/">Haoxuan Wang<sup>1</sup></a>,
+      <a href="https://github.com/GabrielZH">Gengyu Zhang<sup>1</sup></a>,
+      <a href="https://scholar.google.com/citations?user=uf9RZboAAAAJ&amp;hl=en">Ramana Rao Kompella<sup>2</sup></a>,
+      <a href="https://scholar.google.com/citations?user=NIv_aeQAAAAJ&amp;hl=en">Gaowen Liu<sup>2</sup></a>,
+      <a href="https://tomyan555.github.io/">Yan Yan<sup>1</sup></a>
+    </div>
+    <div class="hero-affiliations reveal">
+      <span><sup>1</sup>University of Illinois Chicago</span>
+      <span><sup>2</sup>Cisco Research</span>
+    </div>
+    <div class="hero-links reveal">
+      <a class="link-btn" href="https://arxiv.org/abs/2610.04701"><i class="ai ai-arxiv"></i> arXiv</a>
+      <a class="link-btn" href="#bibtex"><i class="fas fa-quote-right"></i> BibTeX</a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TL;DR ============ -->
+<section class="tldr-section">
+  <div class="container-wide">
+    <div class="tldr-card reveal">
+      <span class="tldr-label">TL;DR</span>
+      <p class="tldr-text">
+        TTT-RM turns test-time training into a <strong>residual memory</strong> for robot policies. A training-only
+        history decoder finds what the current observation and retrieved memory <strong>cannot explain</strong>, and
+        fast weights learn to keep exactly that &mdash; complementing a bounded memory bank at a fixed cost, with no
+        extra encoder or VLM passes. It <strong>improves every memory design</strong> it is added to and lifts
+        real-world task progress by up to 26.5 points, including a three-minute, eight-stage stowing task.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 Demos ============ -->
+<section class="section demos-lead" id="demos">
+  <div class="container-wide">
+    <div class="section-head reveal">
+      <span class="section-num">01</span>
+      <div>
+        <h2 class="section-title">Real-World Rollouts</h2>
       </div>
     </div>
-  </section>
 
-  <section class="section abstract-section">
-    <div class="container-narrow">
-      <h2 class="section-title reveal">Abstract</h2>
-      <div class="abstract-text reveal">
+    <div class="demo-mosaic ratio-43 reveal">
+      <figure class="video-card mosaic-main">
+        <video class="lazy-video" autoplay muted loop playsinline preload="auto"
+               poster="./static/images/posters/stow_ours.jpg">
+          <source src="./static/videos/stow_ours.mp4" type="video/mp4">
+        </video>
+        <figcaption class="video-overlay at-bottom"><span class="tag">Long horizon</span>Stow objects &middot; eight stages, about three minutes</figcaption>
+      </figure>
+      <figure class="video-card">
+        <video class="lazy-video" muted loop playsinline preload="none"
+               poster="./static/images/posters/pen2drawer_ours.jpg">
+          <source src="./static/videos/pen2drawer_ours.mp4" type="video/mp4">
+        </video>
+        <figcaption class="video-overlay at-bottom"><span class="tag">History</span>Pen to drawer</figcaption>
+      </figure>
+      <figure class="video-card">
+        <video class="lazy-video" muted loop playsinline preload="none"
+               poster="./static/images/posters/pickpen_ours.jpg">
+          <source src="./static/videos/pickpen_ours.mp4" type="video/mp4">
+        </video>
+        <figcaption class="video-overlay at-bottom"><span class="tag">Control</span>Pick one pen</figcaption>
+      </figure>
+    </div>
+
+    <h3 class="subsection-title reveal">Side by side with baselines</h3>
+    <div class="tabs-wrap reveal" data-tabs>
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="t1"><span class="tab-num">1</span> Pen to Drawer</button>
+        <button class="tab-btn" role="tab" data-tab="t2"><span class="tab-num">2</span> Pick One Pen</button>
+        <button class="tab-btn" role="tab" data-tab="t3"><span class="tab-num">3</span> Stow Objects</button>
+      </div>
+
+      <div class="tab-panel active" data-panel="t1">
+        <div class="tab-layout">
+          <figure class="video-card">
+            <video class="lazy-video" muted loop playsinline preload="none" poster="./static/images/posters/cmp_pen2drawer.jpg">
+              <source src="./static/videos/cmp_pen2drawer.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <div class="tab-text">
+            <span class="eyebrow">Retaining past interaction history</span>
+            <h4>Pen to Drawer</h4>
+            <p>Base and TTT lose track of what they have already done and grasp a second time; EM occasionally leaves
+              the task incomplete. TTT-RM remembers the completed steps and finishes.</p>
+            <div class="mini-stat"><b>65.5%</b> mean task progress <span>vs. 55.5% strongest baseline</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="t2">
+        <div class="tab-layout stacked">
+          <figure class="video-card">
+            <video class="lazy-video" muted loop playsinline preload="none" poster="./static/images/posters/cmp_pickpen.jpg">
+              <source src="./static/videos/cmp_pickpen.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <div class="tab-text">
+            <span class="eyebrow">Preserving control fidelity</span>
+            <h4>Pick One Pen</h4>
+            <p>Compressing the full history into fast weights, TTT shows degraded control. TTT-RM stores only what the
+              current context misses, and picks the pen cleanly.</p>
+            <div class="mini-stat"><b>73.5%</b> mean progress on Pick N pens <span>vs. 47.0% strongest baseline</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="t3">
+        <div class="tab-layout stacked">
+          <figure class="video-card">
+            <video class="lazy-video" muted loop playsinline preload="none" poster="./static/images/posters/cmp_stow.jpg">
+              <source src="./static/videos/cmp_stow.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <div class="tab-text">
+            <span class="eyebrow">Sustained long-horizon execution</span>
+            <h4>Stow Objects</h4>
+            <p>An eight-stage, three-minute stowing task on a mobile manipulator. Base starts to oscillate and
+              eventually fails, while TTT-RM keeps going to the end.</p>
+            <div class="mini-stat"><b>77.0%</b> mean task progress <span>vs. 50.5% strongest baseline</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="compare-legend reveal">
+      <div><span class="dot dot-bad"></span><b>Base</b> no added memory</div>
+      <div><span class="dot dot-bad"></span><b>TTT</b> history compressed into fast weights</div>
+      <div><span class="dot dot-bad"></span><b>EM</b> bounded explicit memory bank</div>
+      <div><span class="dot dot-good"></span><b>Ours</b> TTT-RM: explicit + residual memory</div>
+    </div>
+    <p class="legend-note reveal">Clips are sped up; the speed is shown in each corner. Shorter rollouts hold on their last frame.</p>
+  </div>
+</section>
+
+<!-- ============ 02 Method ============ -->
+<section class="section alt-section" id="method">
+  <div class="container-wide">
+    <div class="section-head reveal">
+      <span class="section-num">02</span>
+      <div>
+        <h2 class="section-title">How TTT-RM Works</h2>
+        <p class="section-lede">A complementary memory pathway that reuses the existing visual stream, with no additional encoder or VLM forward passes.</p>
+      </div>
+    </div>
+
+    <div class="abstract-card reveal">
+      <h3 class="abstract-label">Abstract</h3>
+      <div class="abstract-text">
         <p>Memory is essential for long-horizon robotic manipulation, where successful actions may depend on past events that are no longer recoverable from the current observation. As episodes grow longer, however, retaining the full history becomes increasingly costly, creating a fundamental scalability challenge for memory-augmented policies. Existing approaches address this challenge by either storing selected past observations in a bounded memory bank or compressing interaction history into a fixed-size parametric state through Test-Time Training (TTT). Yet these formulations do not explicitly distinguish between historical information that can already be recovered from the policy&rsquo;s current context and information that must persist beyond it.</p>
         <p>We introduce <strong>TTT-RM</strong>, which repurposes TTT as <strong>Residual Memory</strong>, using fast weights not to generically compress history but to complement a bounded memory bank by preserving task-relevant historical information that cannot be recovered from the policy&rsquo;s current context. Concretely, TTT-RM learns a history decoder that reconstructs historical representations from the current observation and retrieved memory. The resulting reconstruction residual captures what this context fails to explain and serves as the learning target for TTT. The TTT slow weights are optimized against this residual target so that online fast-weight updates learn to encode complementary historical information over time. The fast-weight state is then queried to produce a residual memory representation that conditions action generation.</p>
         <p>Extensive experiments on memory-intensive simulation benchmarks and real-world tasks show that TTT-RM consistently improves across multiple memory designs, outperforms diverse baselines, and supports sustained execution on a <strong>three-minute, eight-stage stowing task</strong>.</p>
       </div>
     </div>
-  </section>
 
-  <section class="section figure-section">
-    <div class="container-wide">
-      <figure class="figure-card reveal">
-        <a class="figure-link" href="./static/images/memory-paradigms.png" data-lightbox aria-label="Enlarge comparison of memory paradigms">
-          <img src="./static/images/memory-paradigms.png" width="1896" height="452" alt="Explicit Memory stores selected tokens, TTT compresses full history into fast weights, and TTT-RM preserves history unexplained by the existing context.">
-        </a>
-        <figcaption class="figure-caption"><strong>Three ways to remember.</strong> Explicit Memory retains selected historical observations. TTT compresses history into a fixed-size fast-weight state. TTT-RM specializes that state to preserve information the current observation and retrieved memory cannot recover.</figcaption>
+    <figure class="figure-card reveal clickable-figure" data-lightbox="./static/images/memory-paradigms.png">
+      <img src="./static/images/memory-paradigms.png" width="1896" height="452" loading="lazy"
+           alt="Explicit Memory stores selected tokens, TTT compresses full history into fast weights, and TTT-RM preserves history unexplained by the existing context.">
+      <figcaption class="figure-caption">
+        <strong>Three ways to remember.</strong> Explicit Memory retains selected historical observations. TTT
+        compresses history into a fixed-size fast-weight state. TTT-RM specializes that state to preserve information
+        the current observation and retrieved memory cannot recover.
+        <span class="click-hint"><i class="fas fa-search-plus"></i> click to enlarge</span>
+      </figcaption>
+    </figure>
+
+    <div class="highlights-grid steps reveal">
+      <div class="highlight-card">
+        <div class="step-index">Step 1</div>
+        <div class="highlight-icon"><i class="fas fa-puzzle-piece"></i></div>
+        <h3>Identify What Is Missing</h3>
+        <p>A history decoder reconstructs past representations from the current observation and retrieved memory. Its
+          reconstruction residual defines the information this context cannot explain.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="step-index">Step 2</div>
+        <div class="highlight-icon"><i class="fas fa-memory"></i></div>
+        <h3>Learn Residual Memory</h3>
+        <p>Residual supervision trains the slow write and read parameters so that online fast-weight updates preserve
+          complementary historical information within a fixed-size state.</p>
+      </div>
+      <div class="highlight-card">
+        <div class="step-index">Step 3</div>
+        <div class="highlight-icon"><i class="fas fa-robot"></i></div>
+        <h3>Recall History for Control</h3>
+        <p>Explicit and residual memory jointly condition action generation. At inference, the history decoder is
+          removed; fast weights update once per policy call and reset each episode.</p>
+      </div>
+    </div>
+
+    <figure class="figure-card reveal clickable-figure pipeline-figure" data-lightbox="./static/images/pipeline.png">
+      <img src="./static/images/pipeline.png" width="1104" height="500" loading="lazy"
+           alt="TTT-RM pipeline: frozen visual features feed Explicit Memory and a writer that updates TTT fast weights. A training-only history decoder supervises Residual Memory, which conditions the action expert.">
+      <figcaption class="figure-caption">
+        <strong>Method overview.</strong> The history decoder supplies residual targets during training. At
+        deployment, the policy reads from Explicit Memory and the updated fast-weight state to guide its next action
+        chunk.
+        <span class="click-hint"><i class="fas fa-search-plus"></i> click to enlarge</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 03 Results ============ -->
+<section class="section" id="results">
+  <div class="container-wide">
+    <div class="section-head reveal">
+      <span class="section-num">03</span>
+      <div>
+        <h2 class="section-title">Quantitative Results</h2>
+        <p class="section-lede">Consistent gains across memory designs and tasks that require remembering past observations.</p>
+      </div>
+    </div>
+
+    <div class="stat-row reveal">
+      <div class="stat"><div class="stat-value">4 / 4</div><div class="stat-label">RoboMME memory designs improved<br><span>+2.2 to +7.1 pp</span></div></div>
+      <div class="stat"><div class="stat-value">45.4%</div><div class="stat-label">best RoboMME average<br><span>explicit memory 42.8%</span></div></div>
+      <div class="stat"><div class="stat-value">36.5%</div><div class="stat-label">RMBench M(1) tasks<br><span>explicit memory 30.5%</span></div></div>
+      <div class="stat"><div class="stat-value">+26.5</div><div class="stat-label">pp real-world task progress<br><span>pick N pens, stow objects</span></div></div>
+    </div>
+
+    <div class="table-card reveal">
+      <div class="table-header"><strong>RoboMME &mdash; average success rate (%)</strong> across Counting, Permanence, Reference, and Imitation. Each TTT-RM variant augments the corresponding Explicit Memory (EM) baseline.</div>
+      <div class="table-scroll">
+        <table class="results-table">
+          <thead><tr><th>Memory configuration</th><th>Explicit Memory</th><th>TTT-RM</th><th>Gain (pp)</th></tr></thead>
+          <tbody>
+            <tr><td>TokenDrop / Expert</td><td>34.5<span class="std">&plusmn;0.4</span></td><td><strong>37.1</strong><span class="std">&plusmn;1.2</span></td><td>+2.6</td></tr>
+            <tr><td>FrameSamp / Expert</td><td>36.7<span class="std">&plusmn;1.0</span></td><td><strong>38.9</strong><span class="std">&plusmn;0.8</span></td><td>+2.2</td></tr>
+            <tr><td>TokenDrop / Modul</td><td>30.9<span class="std">&plusmn;1.1</span></td><td><strong>38.0</strong><span class="std">&plusmn;0.5</span></td><td>+7.1</td></tr>
+            <tr class="highlight-row"><td>FrameSamp / Modul</td><td>42.8<span class="std">&plusmn;1.9</span></td><td><strong>45.4</strong><span class="std">&plusmn;1.0</span></td><td>+2.6</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="table-card reveal">
+      <div class="table-header"><strong>RMBench &mdash; average success rate (%)</strong>. M(1) tasks require a single past observation; M(n) tasks require integrating multiple past observations.</div>
+      <div class="table-scroll">
+        <table class="results-table">
+          <thead><tr><th>Memory complexity</th><th>Base</th><th>TTT</th><th>EM</th><th>TTT-RM</th></tr></thead>
+          <tbody>
+            <tr><td>M(1)</td><td>15.6<span class="std">&plusmn;1.7</span></td><td>11.2<span class="std">&plusmn;0.7</span></td><td>30.5<span class="std">&plusmn;3.3</span></td><td><strong>36.5</strong><span class="std">&plusmn;4.1</span></td></tr>
+            <tr><td>M(n)</td><td>8.8<span class="std">&plusmn;0.8</span></td><td>10.3<span class="std">&plusmn;0.8</span></td><td>10.8<span class="std">&plusmn;0.3</span></td><td><strong>15.8</strong><span class="std">&plusmn;0.3</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="table-card reveal">
+      <div class="table-header"><strong>Real-world mean task progress (%)</strong> over 20 trials per method per task. Progress measures completed task stages, rather than full-task success. Gains are in percentage points (pp).</div>
+      <div class="table-scroll">
+        <table class="results-table">
+          <thead><tr><th>Task</th><th>Strongest baseline</th><th>TTT-RM</th><th>Gain (pp)</th></tr></thead>
+          <tbody>
+            <tr><td>Pen to drawer</td><td>55.5</td><td><strong>65.5</strong></td><td>+10.0</td></tr>
+            <tr><td>Pick N pens</td><td>47.0</td><td><strong>73.5</strong></td><td>+26.5</td></tr>
+            <tr class="highlight-row"><td>Stow objects</td><td>50.5</td><td><strong>77.0</strong></td><td>+26.5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 Video ============ -->
+<section class="section alt-section" id="video">
+  <div class="container-wide">
+    <div class="section-head reveal">
+      <span class="section-num">04</span>
+      <div>
+        <h2 class="section-title">Supplementary Video</h2>
+        <p class="section-lede">All three real-world tasks in one cut, with baseline failure modes annotated.</p>
+      </div>
+    </div>
+    <div class="video-feature reveal">
+      <figure class="video-card">
+        <video controls playsinline preload="none" poster="./static/images/video-poster.jpg">
+          <source src="./static/videos/supplementary.mp4" type="video/mp4">
+        </video>
       </figure>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="section method-section">
-    <div class="container-wide">
-      <h2 class="section-title reveal">How TTT-RM Works</h2>
-      <p class="section-subtitle reveal">A complementary memory pathway that reuses the existing visual stream, with no additional encoder or VLM forward passes.</p>
-      <div class="highlights-grid reveal">
-        <div class="highlight-card">
-          <div class="highlight-icon" aria-hidden="true">01</div>
-          <h3>Identify what is missing</h3>
-          <p>A history decoder reconstructs past representations from the current observation and retrieved memory. Its reconstruction residual defines the information this context cannot explain.</p>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-icon" aria-hidden="true">02</div>
-          <h3>Learn residual memory</h3>
-          <p>Residual supervision trains the slow write and read parameters so that online fast-weight updates preserve complementary historical information within a fixed-size state.</p>
-        </div>
-        <div class="highlight-card">
-          <div class="highlight-icon" aria-hidden="true">03</div>
-          <h3>Recall history for control</h3>
-          <p>Explicit and residual memory jointly condition action generation. At inference, the history decoder is removed; fast weights update once per policy call and reset each episode.</p>
-        </div>
-      </div>
-      <figure class="figure-card pipeline-card reveal">
-        <a class="figure-link" href="./static/images/pipeline.png" data-lightbox aria-label="Enlarge the TTT-RM method overview">
-          <img src="./static/images/pipeline.png" width="1104" height="500" loading="lazy" alt="TTT-RM pipeline: frozen visual features feed Explicit Memory and a writer that updates TTT fast weights. A training-only history decoder supervises Residual Memory, which conditions the action expert.">
-        </a>
-        <figcaption class="figure-caption"><strong>Method overview.</strong> The history decoder supplies residual targets during training. At deployment, the policy reads from Explicit Memory and the updated fast-weight state to guide its next action chunk.</figcaption>
-      </figure>
+<!-- ============ BibTeX ============ -->
+<section class="section" id="bibtex">
+  <div class="container-narrow">
+    <div class="section-head reveal">
+      <span class="section-num">05</span>
+      <div><h2 class="section-title">BibTeX</h2></div>
     </div>
-  </section>
-
-  <section class="section tables-section">
-    <div class="container-wide">
-      <h2 class="section-title reveal">Simulation Results</h2>
-      <p class="section-subtitle reveal">Consistent gains across memory designs and tasks that require remembering past observations.</p>
-      <div class="table-card reveal">
-        <div class="table-header"><strong>RoboMME &mdash; average success rate (%)</strong> across Counting, Permanence, Reference, and Imitation. Each TTT-RM variant augments the corresponding Explicit Memory (EM) baseline.</div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="RoboMME results; scroll horizontally on small screens">
-          <table class="results-table">
-            <thead><tr><th scope="col">Memory configuration</th><th scope="col">Explicit Memory</th><th scope="col">TTT-RM</th><th scope="col">Gain (pp)</th></tr></thead>
-            <tbody>
-              <tr><td>TokenDrop / Expert</td><td>34.5<span class="std">&plusmn;0.4</span></td><td><strong>37.1</strong><span class="std">&plusmn;1.2</span></td><td>+2.6</td></tr>
-              <tr><td>FrameSamp / Expert</td><td>36.7<span class="std">&plusmn;1.0</span></td><td><strong>38.9</strong><span class="std">&plusmn;0.8</span></td><td>+2.2</td></tr>
-              <tr><td>TokenDrop / Modul</td><td>30.9<span class="std">&plusmn;1.1</span></td><td><strong>38.0</strong><span class="std">&plusmn;0.5</span></td><td>+7.1</td></tr>
-              <tr class="highlight-row"><td>FrameSamp / Modul</td><td>42.8<span class="std">&plusmn;1.9</span></td><td><strong>45.4</strong><span class="std">&plusmn;1.0</span></td><td>+2.6</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-      <div class="table-card reveal">
-        <div class="table-header"><strong>RMBench &mdash; average success rate (%)</strong>. M(1) tasks require a single past observation; M(n) tasks require integrating multiple past observations.</div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="RMBench results; scroll horizontally on small screens">
-          <table class="results-table">
-            <thead><tr><th scope="col">Memory complexity</th><th scope="col">Base</th><th scope="col">TTT</th><th scope="col">EM</th><th scope="col">TTT-RM</th></tr></thead>
-            <tbody>
-              <tr><td>M(1)</td><td>15.6<span class="std">&plusmn;1.7</span></td><td>11.2<span class="std">&plusmn;0.7</span></td><td>30.5<span class="std">&plusmn;3.3</span></td><td><strong>36.5</strong><span class="std">&plusmn;4.1</span></td></tr>
-              <tr><td>M(n)</td><td>8.8<span class="std">&plusmn;0.8</span></td><td>10.3<span class="std">&plusmn;0.8</span></td><td>10.8<span class="std">&plusmn;0.3</span></td><td><strong>15.8</strong><span class="std">&plusmn;0.3</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
+    <div class="bibtex-card reveal">
+      <button class="copy-btn" id="copy-bib" type="button"><i class="far fa-copy"></i> Copy</button>
+<pre id="bib-text">@inproceedings{wang2027tttrm,
+  title     = {Test-Time Training as Residual Memory for Robot Policies},
+  author    = {Wang, Haoxuan and Zhang, Gengyu and Kompella, Ramana Rao and Liu, Gaowen and Yan, Yan},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2027}
+}</pre>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="demonstrations" class="section demos-section">
-    <div class="container-wide">
-      <h2 class="section-title reveal">Real-World Demonstrations</h2>
-      <p class="section-subtitle reveal">Remembering completed actions, counting objects, and sustaining an eight-stage stowing task on a mobile manipulator.</p>
-      <div class="video-feature reveal">
-        <div class="video-card">
-          <video controls playsinline preload="none" poster="./static/images/video-poster.jpg" width="1280" height="720" aria-label="TTT-RM supplementary video with real-world robot demonstrations">
-            <source src="./static/videos/supplementary.mp4" type="video/mp4">
-            Your browser does not support embedded video. <a href="./static/videos/supplementary.mp4">Download the supplementary video</a>.
-          </video>
-          <div class="video-label">Supplementary video &mdash; real-world task rollouts and comparisons.</div>
-        </div>
-      </div>
-      <div class="table-card reveal">
-        <div class="table-header"><strong>Mean task progress (%)</strong> over 20 trials per method per task. Progress measures completed task stages, rather than full-task success. Gains are in percentage points (pp).</div>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Real-world task progress; scroll horizontally on small screens">
-          <table class="results-table">
-            <thead><tr><th scope="col">Task</th><th scope="col">Strongest baseline</th><th scope="col">TTT-RM</th><th scope="col">Gain (pp)</th></tr></thead>
-            <tbody>
-              <tr><td>Pen to drawer</td><td>55.5</td><td><strong>65.5</strong></td><td>+10.0</td></tr>
-              <tr><td>Pick N pens</td><td>47.0</td><td><strong>73.5</strong></td><td>+26.5</td></tr>
-              <tr class="highlight-row"><td>Stow objects</td><td>50.5</td><td><strong>77.0</strong></td><td>+26.5</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
+<!-- Lightbox Modal -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+  <img id="lightbox-img" class="lightbox-img" alt="Enlarged figure">
+</div>
 
-</main>
-
-<dialog class="figure-dialog" aria-label="Enlarged research figure">
-  <button class="figure-dialog-close" type="button" aria-label="Close enlarged figure">&times;</button>
-  <img alt="">
-</dialog>
-
+<!-- Footer -->
 <footer class="site-footer">
   <div class="container-narrow">
-    <p><a href="/">Haoxuan Wang&rsquo;s homepage</a></p>
-    <p>Website template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.</p>
+    <p>
+      This website is licensed under a
+      <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">Creative Commons Attribution-ShareAlike 4.0 International License</a>.
+    </p>
+    <p>
+      Website template adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>.
+      &middot; <a href="/">Haoxuan Wang&rsquo;s homepage</a> &middot; <a href="#top">Back to top</a>
+    </p>
   </div>
 </footer>
+
+<!-- Scripts -->
+<script defer src="./static/js/fontawesome.all.min.js"></script>
+<script src="./static/js/index.js?v=3"></script>
+<script>
+  // Lightbox
+  document.querySelectorAll('.clickable-figure').forEach(function (fig) {
+    fig.addEventListener('click', function () {
+      document.getElementById('lightbox-img').src = this.getAttribute('data-lightbox');
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+</script>
 </body>
 </html>
