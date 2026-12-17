@@ -45,10 +45,11 @@ My research interests include robot learning, machine learning efficiency, and 3
 <div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027</div><img src='tttrm/static/images/pipeline.png' alt="TTT-RM method overview" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
-[Test-Time Training as Residual Memory for Robot Policies
-](/tttrm/)
+[Test-Time Training as Residual Memory for Robot Policies](https://arxiv.org/abs/2610.04701)
 
 **Haoxuan Wang**, Gengyu Zhang, Ramana Rao Kompella, Gaowen Liu, Yan Yan
+
+[**Project Page**](/tttrm/)
 
 - A residual memory framework that preserves task-relevant history beyond a robot policy's current observation and explicit memory.
 </div>
