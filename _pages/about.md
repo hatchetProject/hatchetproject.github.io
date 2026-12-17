@@ -23,6 +23,7 @@ My research interests include robot learning, machine learning efficiency, and 3
 # 🔥 News
 
 <div class="news-box" markdown="1">
+- *2026.12*: &nbsp; [TeV](/tev/) and [TTT-RM](/tttrm/) are accepted to ICLR 2027!
 - *2026.10*: &nbsp; Received the CoRL 2026 Travel Award. Thank you, CoRL!
 - *2026.10*: &nbsp; [TTT-RM](/tttrm/), a residual memory framework for long-horizon robot policies, is released!
 - *2026.09*: &nbsp; [Cue the Flow](/delivery_steer/) is accepted to CoRL 2026!
@@ -41,7 +42,7 @@ My research interests include robot learning, machine learning efficiency, and 3
 
 # 📝 Selected Publications
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge"></div><img src='tttrm/static/images/pipeline.png' alt="TTT-RM method overview" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027</div><img src='tttrm/static/images/pipeline.png' alt="TTT-RM method overview" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [Test-Time Training as Residual Memory for Robot Policies
@@ -53,7 +54,7 @@ My research interests include robot learning, machine learning efficiency, and 3
 </div>
 </div>
 
-<div class='paper-box'><div class='paper-box-image'><div><div class="badge"></div><img src='tev/static/images/pipeline.png' alt="sym" width="100%"></div></div>
+<div class='paper-box'><div class='paper-box-image'><div><div class="badge">ICLR 2027</div><img src='tev/static/images/pipeline.png' alt="sym" width="100%"></div></div>
 <div class='paper-box-text' markdown="1">
 
 [Looking Back to Move Forward: Temporal Verification for Generative Robot Policies](https://arxiv.org/abs/2609.39038)
